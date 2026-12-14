@@ -1,0 +1,10 @@
+﻿{
+  "tipoProcessoId": "11111111-1111-1111-1111-111111111111",
+  "descricao": "Solicito o registro de 20 horas.",
+  "dadosFormulario": {
+    "nomeAtividade": "Curso Avançado de C#",
+    "cargaHoraria": 20,
+    "dataAtividade": "2026-11-01T00:00:00Z",
+    "localExecucao": "Online"
+  }
+}

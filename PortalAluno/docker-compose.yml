@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: portal_aluno_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: portal_aluno
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no arquivo .env}
+      POSTGRES_DB: portal_aluno
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portal_aluno -d portal_aluno"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: portal_aluno_rabbitmq
+    restart: unless-stopped
+    ports:
+      - "5672:5672"   # Porta de comunicação AMQP
+      - "15672:15672" # Painel de gerenciamento web
+    environment:
+      RABBITMQ_DEFAULT_USER: portal_aluno
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?defina RABBITMQ_PASSWORD no arquivo .env}
+
+volumes:
+  postgres_data:
