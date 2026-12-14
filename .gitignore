@@ -484,3 +484,6 @@ $RECYCLE.BIN/
 # --- Portal do Aluno ---
 # Arquivos enviados pelos alunos em tempo de execução (Program.cs cria a pasta se não existir)
 PortalAluno/uploads/
+
+# Configurações locais do Claude Code (permissões pessoais)
+.claude/settings.local.json
