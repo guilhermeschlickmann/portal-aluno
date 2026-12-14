@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 using PortalAluno.Domain;
 using PortalAluno.Features.Financeiro.DTOs;
 using PortalAluno.Infrastructure;
-using System.IdentityModel.Tokens.Jwt;
 
 namespace PortalAluno.Features.Financeiro;
 
@@ -24,8 +23,7 @@ public class FinanceiroController : ControllerBase
     [HttpGet("mensalidades")]
     public async Task<IActionResult> ListarMensalidades()
     {
-        var alunoIdStr = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
-                      ?? User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
+        var alunoIdStr = User.FindFirst("AlunoId")?.Value;
 
         if (string.IsNullOrEmpty(alunoIdStr)) return Unauthorized();
         var alunoId = Guid.Parse(alunoIdStr);
@@ -55,8 +53,7 @@ public class FinanceiroController : ControllerBase
     [HttpPost("mensalidades/{id}/pagar")]
     public async Task<IActionResult> PagarMensalidade(Guid id)
     {
-        var alunoIdStr = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
-                      ?? User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
+        var alunoIdStr = User.FindFirst("AlunoId")?.Value;
 
         if (string.IsNullOrEmpty(alunoIdStr)) return Unauthorized();
         var alunoId = Guid.Parse(alunoIdStr);

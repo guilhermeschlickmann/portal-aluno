@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PortalAluno.Features.Alunos.DTOs;
 using PortalAluno.Infrastructure;
-using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 
 namespace PortalAluno.Features.Alunos;
@@ -59,7 +58,7 @@ public class AlunosController : ControllerBase
     [HttpPut("perfil")]
     public async Task<IActionResult> AtualizarPerfil([FromBody] AlunoAtualizarRequest request)
     {
-        var alunoIdStr = User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
+        var alunoIdStr = User.FindFirst("AlunoId")?.Value;
         if (string.IsNullOrEmpty(alunoIdStr)) return Unauthorized();
 
         var alunoId = Guid.Parse(alunoIdStr);

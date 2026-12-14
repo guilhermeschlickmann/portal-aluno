@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PortalAluno.Features.Historico.DTOs;
 using PortalAluno.Infrastructure;
-using System.IdentityModel.Tokens.Jwt;
 
 namespace PortalAluno.Features.Historico;
 
@@ -23,8 +22,7 @@ public class HistoricoController : ControllerBase
     public async Task<IActionResult> ObterHistorico()
     {
         // 1. Pega o ID do aluno logado
-        var alunoIdStr = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
-                      ?? User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
+        var alunoIdStr = User.FindFirst("AlunoId")?.Value;
 
         if (string.IsNullOrEmpty(alunoIdStr)) return Unauthorized();
         var alunoId = Guid.Parse(alunoIdStr);
